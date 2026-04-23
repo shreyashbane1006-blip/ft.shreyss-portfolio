@@ -1,0 +1,1771 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SHREYASH BANE — Fitness & Motivation Creator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@300;400;500&family=Barlow+Condensed:wght@400;600;700&display=swap"
+    rel="stylesheet" />
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --black: #0a0a0a;
+      --black2: #0f0f0f;
+      --border: #161616;
+      --border2: #1e1e1e;
+      --text-dim: #444;
+      --text-mid: #666;
+      --text-muted: #333;
+      --text-light: #bbb;
+      --text-white: #fff;
+      --accent: #fff;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--black);
+      color: var(--text-white);
+      font-family: 'Barlow', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* ── SCROLLBAR ── */
+    ::-webkit-scrollbar {
+      width: 4px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: var(--black);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #1e1e1e;
+    }
+
+    /* ── NAV ── */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.25rem 2.5rem;
+      background: rgba(10, 10, 10, 0.95);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(8px);
+    }
+
+    .nav-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 20px;
+      letter-spacing: 0.1em;
+      color: #fff;
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    .nav-links li a {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: #8598a8;
+      text-decoration: none;
+      transition: color 0.2s;
+      position: relative;
+    }
+
+    .nav-links li a:hover,
+    .nav-links li a.active {
+      color: #fff;
+    }
+
+    .nav-links li a:hover::after,
+    .nav-links li a.active::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 4px;
+      height: 2px;
+      background-color: #e64a19;
+      z-index: 2;
+    }
+
+    /* ── SECTION TAG ── */
+    .section-tag {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: #444;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-tag::before {
+      content: '';
+      display: inline-block;
+      width: 24px;
+      height: 1px;
+      background: #444;
+    }
+
+    /* ════════════════════════════
+     PAGE 1 — ABOUT / HERO
+  ════════════════════════════ */
+    #about {
+      border-bottom: none;
+    }
+
+    .hero {
+      display: flex;
+      width: 100%;
+      height: calc(100vh - 56px);
+    }
+
+    .photo-strip {
+      position: relative;
+      overflow: hidden;
+      border-left: 1px solid var(--border);
+      cursor: pointer;
+      flex: 1;
+      transition: flex 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    .photo-strip.active {
+      flex: 2.5;
+    }
+
+    .strip-content {
+      position: absolute;
+      bottom: 2rem;
+      left: 2.5rem;
+      right: 2.5rem;
+      z-index: 4;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.4s ease 0.2s, transform 0.4s ease 0.2s;
+      pointer-events: none;
+      text-shadow: 1px 1px 4px rgba(0,0,0,0.8);
+    }
+
+    .photo-strip.active .strip-content {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .strip-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 32px;
+      letter-spacing: 0.08em;
+      margin-bottom: 0.5rem;
+      line-height: 1;
+    }
+
+    .strip-desc {
+      font-size: 13px;
+      color: #eaeaea;
+      margin-bottom: 1.25rem;
+      line-height: 1.6;
+    }
+
+    .strip-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 12px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #fff;
+      text-decoration: none;
+      border-bottom: 1px solid #777;
+      padding-bottom: 2px;
+      transition: border-color 0.2s;
+    }
+
+    .strip-cta:hover {
+      border-color: #fff;
+    }
+
+    .photo-strip-inner {
+      width: 100%;
+      height: 100%;
+      min-height: 600px;
+      background: #111;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      transition: background 0.3s;
+    }
+
+    .photo-strip-inner::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0) 40%);
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .photo-strip-inner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      position: absolute;
+      inset: 0;
+      filter: grayscale(30%);
+      transition: filter 0.3s;
+    }
+
+    .photo-strip:hover .photo-strip-inner,
+    .photo-strip.active .photo-strip-inner {
+      background: #1a1a1a;
+    }
+
+    .photo-strip:hover .photo-strip-inner img,
+    .photo-strip.active .photo-strip-inner img {
+      filter: grayscale(0%);
+    }
+
+    .strip-placeholder {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      color: #1e1e1e;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 9px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      position: relative;
+      z-index: 1;
+    }
+
+    .strip-num {
+      position: absolute;
+      bottom: 1rem;
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      color: #2a2a2a;
+      text-transform: uppercase;
+      white-space: nowrap;
+      z-index: 2;
+      transition: color 0.3s, opacity 0.3s;
+    }
+
+    .photo-strip:hover .strip-num {
+      color: #888;
+    }
+
+    .photo-strip.active .strip-num {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .bar-accent {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: transparent;
+      transition: background 0.3s;
+      z-index: 3;
+    }
+
+    .photo-strip:hover .bar-accent,
+    .photo-strip.active .bar-accent {
+      background: #fff;
+    }
+
+    /* ════════════════════════════
+     PAGE 2 — HIGHLIGHTS
+  ════════════════════════════ */
+    #highlights {
+      margin-top: 5rem;
+    }
+
+    .highlights-hero {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 420px;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hh-left {
+      padding: 3rem 2.5rem;
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .hh-heading h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 72px;
+      line-height: 0.95;
+      letter-spacing: 0.03em;
+      margin-top: 1rem;
+    }
+
+    .hh-heading h1 span {
+      color: #1e1e1e;
+      -webkit-text-stroke: 1px #2a2a2a;
+    }
+
+    .hh-bio {
+      font-size: 14px;
+      line-height: 1.85;
+      color: #555;
+      font-weight: 300;
+      margin-top: 1.5rem;
+      max-width: 400px;
+    }
+
+    .hh-bio strong {
+      color: #aaa;
+      font-weight: 500;
+    }
+
+    .hh-right {
+      display: grid;
+      grid-template-rows: 1fr;
+    }
+
+    .hh-img {
+      background: #111;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 8px;
+      color: #1e1e1e;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      position: relative;
+      overflow: hidden;
+      min-height: 210px;
+    }
+
+    .hh-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      position: absolute;
+      inset: 0;
+    }
+
+    .hh-img2 {
+      background: #0e0e0e;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 8px;
+      color: #1a1a1a;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      position: relative;
+      overflow: hidden;
+      min-height: 210px;
+    }
+
+    .hh-img2 img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      position: absolute;
+      inset: 0;
+    }
+
+    .img-tag-abs {
+      position: absolute;
+      top: 1rem;
+      left: 1rem;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #2a2a2a;
+      z-index: 2;
+    }
+
+    .ph-icon {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Timeline */
+    .timeline-section {
+      padding: 3rem 2.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .tl-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 2.5rem;
+    }
+
+    .tl-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 36px;
+      letter-spacing: 0.05em;
+      margin-top: 0.5rem;
+    }
+
+    .tl-count {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      color: #333;
+      text-transform: uppercase;
+    }
+
+    .timeline {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border: 1px solid var(--border);
+    }
+
+    .tl-item {
+      padding: 1.5rem;
+      border-right: 1px solid var(--border);
+      position: relative;
+      cursor: default;
+      transition: background 0.25s;
+    }
+
+    .tl-item:last-child {
+      border-right: none;
+    }
+
+    .tl-item:hover {
+      background: #0e0e0e;
+    }
+
+    .tl-year {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 42px;
+      color: #1e1e1e;
+      line-height: 1;
+      margin-bottom: 0.75rem;
+      transition: color 0.25s;
+    }
+
+    .tl-item:hover .tl-year {
+      color: #2e2e2e;
+    }
+
+    .tl-milestone {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #ccc;
+      margin-bottom: 0.4rem;
+    }
+
+    .tl-desc {
+      font-size: 12px;
+      color: #3a3a3a;
+      font-weight: 300;
+      line-height: 1.7;
+    }
+
+    .tl-dot {
+      position: absolute;
+      top: 1.5rem;
+      right: 1.5rem;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #1e1e1e;
+      transition: background 0.25s;
+    }
+
+    .tl-item:hover .tl-dot {
+      background: #fff;
+    }
+
+    /* Pillars */
+    .pillars-section {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .pillars-left {
+      padding: 3rem 2.5rem;
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .pillars-left-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 42px;
+      line-height: 1;
+      margin-top: 0.75rem;
+    }
+
+    .pillars-left-sub {
+      font-size: 13px;
+      color: #444;
+      font-weight: 300;
+      line-height: 1.8;
+      margin-top: 1rem;
+    }
+
+    .pillars-cta {
+      margin-top: 2rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 12px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #fff;
+      text-decoration: none;
+      border-bottom: 1px solid #333;
+      padding-bottom: 3px;
+      transition: border-color 0.2s;
+    }
+
+    .pillars-cta:hover {
+      border-color: #fff;
+    }
+
+    .pillars-right {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .pillar-row {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      padding: 1.25rem 2rem;
+      border-bottom: 1px solid var(--border);
+      cursor: default;
+      transition: background 0.2s;
+    }
+
+    .pillar-row:last-child {
+      border-bottom: none;
+    }
+
+    .pillar-row:hover {
+      background: #0e0e0e;
+    }
+
+    .pillar-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 28px;
+      color: #1e1e1e;
+      min-width: 36px;
+      transition: color 0.2s;
+    }
+
+    .pillar-row:hover .pillar-num {
+      color: #333;
+    }
+
+    .pillar-info {
+      flex: 1;
+    }
+
+    .pillar-name {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #aaa;
+      margin-bottom: 3px;
+      transition: color 0.2s;
+    }
+
+    .pillar-row:hover .pillar-name {
+      color: #fff;
+    }
+
+    .pillar-desc {
+      font-size: 12px;
+      color: #3a3a3a;
+      font-weight: 300;
+    }
+
+    .pillar-bar-wrap {
+      width: 100px;
+      height: 1px;
+      background: #1e1e1e;
+      position: relative;
+    }
+
+    .pillar-bar-fill {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      background: #fff;
+    }
+
+    /* Quote */
+    .quote-section {
+      padding: 4rem 2.5rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .quote-mark {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 80px;
+      color: #1a1a1a;
+      line-height: 0.6;
+      margin-bottom: 1.5rem;
+    }
+
+    .quote-text {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 36px;
+      letter-spacing: 0.04em;
+      color: #fff;
+      max-width: 680px;
+      line-height: 1.15;
+    }
+
+    .quote-text span {
+      color: #2a2a2a;
+      -webkit-text-stroke: 1px #2e2e2e;
+    }
+
+    .quote-attr {
+      margin-top: 1.5rem;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.25em;
+      color: #333;
+      text-transform: uppercase;
+    }
+
+    /* ════════════════════════════
+     PAGE 3 — CONTENT
+  ════════════════════════════ */
+    #content {
+      border-bottom: 3px solid #111;
+    }
+
+    .content-hero {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-bottom: 1px solid var(--border);
+      min-height: 260px;
+    }
+
+    .ch-left {
+      padding: 3rem 2.5rem;
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .ch-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 64px;
+      line-height: 0.95;
+      letter-spacing: 0.03em;
+      margin-top: 0.75rem;
+    }
+
+    .ch-title span {
+      color: #1e1e1e;
+      -webkit-text-stroke: 1px #2a2a2a;
+    }
+
+    .ch-right {
+      padding: 3rem 2.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+
+    .ch-desc {
+      font-size: 14px;
+      color: #555;
+      font-weight: 300;
+      line-height: 1.85;
+      max-width: 380px;
+    }
+
+    .ch-desc strong {
+      color: #aaa;
+      font-weight: 500;
+    }
+
+    .ch-platforms {
+      display: flex;
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    .platform-pill {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: #444;
+      border: 1px solid #1e1e1e;
+      padding: 5px 14px;
+    }
+
+    /* Video Grid */
+    .video-grid-section {
+      padding: 2.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .vg-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 1.5rem;
+    }
+
+    .vg-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 32px;
+      letter-spacing: 0.05em;
+      margin-top: 0.5rem;
+    }
+
+    .vg-count {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      color: #333;
+      text-transform: uppercase;
+    }
+
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: #161616;
+    }
+
+    .video-card {
+      background: var(--black);
+      cursor: pointer;
+    }
+
+    .video-thumb {
+      aspect-ratio: 16/10;
+      background: #111;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      transition: background 0.3s;
+      overflow: hidden;
+    }
+
+    .video-card:hover .video-thumb {
+      background: #161616;
+    }
+
+    .play-btn {
+      width: 36px;
+      height: 36px;
+      border: 1px solid #2a2a2a;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color 0.3s;
+      position: relative;
+      z-index: 1;
+    }
+
+    .video-card:hover .play-btn {
+      border-color: #fff;
+    }
+
+    .thumb-tag {
+      position: absolute;
+      top: 0.75rem;
+      left: 0.75rem;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 9px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #2a2a2a;
+      z-index: 1;
+    }
+
+    .thumb-duration {
+      position: absolute;
+      bottom: 0.75rem;
+      right: 0.75rem;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      color: #333;
+      z-index: 1;
+    }
+
+    .video-info {
+      padding: 0.9rem 1rem;
+      border-top: 1px solid #141414;
+    }
+
+    .video-cat {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 9px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #333;
+      margin-bottom: 4px;
+    }
+
+    .video-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #aaa;
+      transition: color 0.2s;
+    }
+
+    .video-card:hover .video-title {
+      color: #fff;
+    }
+
+    .video-views {
+      font-size: 11px;
+      color: #333;
+      margin-top: 4px;
+    }
+
+    /* Platforms strip */
+    .platforms-strip {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .plat-cell {
+      padding: 1.5rem 2.5rem;
+      border-right: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: background 0.2s;
+      cursor: default;
+    }
+
+    .plat-cell:last-child {
+      border-right: none;
+    }
+
+    .plat-cell:hover {
+      background: #0e0e0e;
+    }
+
+    .plat-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 22px;
+      letter-spacing: 0.08em;
+      color: #222;
+      transition: color 0.2s;
+    }
+
+    .plat-cell:hover .plat-name {
+      color: #444;
+    }
+
+    .plat-followers {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      color: #333;
+      text-transform: uppercase;
+    }
+
+    .plat-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 28px;
+      color: #fff;
+    }
+
+    /* ════════════════════════════
+     PAGE 4 — FUTURE GOALS
+  ════════════════════════════ */
+    #goals {}
+
+    .goals-hero {
+      display: grid;
+      grid-template-columns: 38% 1fr;
+      border-bottom: 1px solid var(--border);
+      min-height: 300px;
+    }
+
+    .gh-left {
+      padding: 3rem 2.5rem;
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .gh-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 58px;
+      line-height: 0.95;
+      letter-spacing: 0.03em;
+      margin-top: 0.75rem;
+    }
+
+    .gh-title span {
+      color: #1e1e1e;
+      -webkit-text-stroke: 1px #2a2a2a;
+    }
+
+    .gh-year {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      color: #333;
+      text-transform: uppercase;
+      margin-top: 1.5rem;
+    }
+
+    .gh-right {
+      padding: 3rem 2.5rem;
+      display: flex;
+      align-items: center;
+    }
+
+    .gh-vision {
+      font-size: 14px;
+      color: #555;
+      font-weight: 300;
+      line-height: 1.9;
+      max-width: 420px;
+    }
+
+    .gh-vision strong {
+      color: #aaa;
+      font-weight: 500;
+    }
+
+    .goals-list {
+      display: flex;
+      flex-direction: column;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .goal-row {
+      display: grid;
+      grid-template-columns: 60px 1fr auto;
+      align-items: center;
+      gap: 1.5rem;
+      padding: 1.25rem 2.5rem;
+      border-bottom: 1px solid #141414;
+      cursor: default;
+      transition: background 0.2s;
+    }
+
+    .goal-row:last-child {
+      border-bottom: none;
+    }
+
+    .goal-row:hover {
+      background: #0e0e0e;
+    }
+
+    .goal-idx {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 36px;
+      color: #1a1a1a;
+      line-height: 1;
+      transition: color 0.2s;
+    }
+
+    .goal-row:hover .goal-idx {
+      color: #2a2a2a;
+    }
+
+    .goal-name {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #aaa;
+      margin-bottom: 3px;
+      transition: color 0.2s;
+    }
+
+    .goal-row:hover .goal-name {
+      color: #fff;
+    }
+
+    .goal-desc {
+      font-size: 12px;
+      color: #333;
+      font-weight: 300;
+    }
+
+    .goal-tag {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 10px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: #222;
+      border: 1px solid #1e1e1e;
+      padding: 4px 12px;
+      white-space: nowrap;
+      transition: color 0.2s, border-color 0.2s;
+    }
+
+    .goal-row:hover .goal-tag {
+      color: #555;
+      border-color: #333;
+    }
+
+    /* Closing */
+    .closing {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .closing-left {
+      padding: 3rem 2.5rem;
+      border-right: 1px solid var(--border);
+      display: flex;
+      align-items: flex-end;
+    }
+
+    .closing-quote {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 48px;
+      line-height: 1.05;
+      letter-spacing: 0.03em;
+    }
+
+    .closing-quote span {
+      color: #1e1e1e;
+      -webkit-text-stroke: 1px #2a2a2a;
+    }
+
+    .closing-right {
+      padding: 3rem 2.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .closing-sub {
+      font-size: 13px;
+      color: #444;
+      font-weight: 300;
+      line-height: 1.85;
+      max-width: 340px;
+    }
+
+    .closing-cta {
+      margin-top: 2rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 12px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #fff;
+      text-decoration: none;
+      border-bottom: 1px solid #333;
+      padding-bottom: 3px;
+      transition: border-color 0.2s;
+    }
+
+    .closing-cta:hover {
+      border-color: #fff;
+    }
+
+    /* ── FOOTER ── */
+    .footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.75rem 2.5rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .footer-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 16px;
+      letter-spacing: 0.1em;
+      color: #222;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .footer-links li a {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #2a2a2a;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer-links li a:hover {
+      color: #888;
+    }
+
+    .footer-copy {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 10px;
+      letter-spacing: 0.15em;
+      color: #1e1e1e;
+      text-transform: uppercase;
+    }
+
+    /* ── FADE IN ON SCROLL ── */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── RESPONSIVE ── */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      z-index: 101;
+    }
+    
+    .hamburger span {
+      width: 25px;
+      height: 2px;
+      background: #fff;
+      transition: 0.3s;
+    }
+
+    @media (max-width: 768px) {
+      /* Nav */
+      .nav { padding: 1rem 1.5rem; }
+      .hamburger { display: flex; }
+      .nav-logo { z-index: 102; position: relative; }
+      .nav-links {
+        position: fixed;
+        top: 0; right: -100%; height: 100vh;
+        width: 100%;
+        background: rgba(10, 10, 10, 0.85);
+        flex-direction: column;
+        justify-content: center;
+        align-items: flex-start;
+        padding-left: 12vw;
+        transition: 0.4s;
+        border-left: none;
+        backdrop-filter: blur(15px);
+        z-index: 100;
+      }
+      .nav-links.nav-active { right: 0; }
+      .nav-links li { margin: 1.5rem 0; }
+      .nav-links li a {
+        font-size: 28px;
+        letter-spacing: 0.25em;
+      }
+      .nav-links li a::after { display: none; } /* Hide desktop underline */
+      .nav-links li a.active::before,
+      .nav-links li a:hover::before {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: -10px;
+        right: -10px;
+        height: 3px;
+        background-color: #e64a19;
+        transform: translateY(-50%);
+        z-index: 2;
+      }
+      
+      .hamburger.toggle span:nth-child(1) { transform: rotate(-45deg) translate(-5px, 5px); }
+      .hamburger.toggle span:nth-child(2) { opacity: 0; }
+      .hamburger.toggle span:nth-child(3) { transform: rotate(45deg) translate(-5px, -5px); }
+
+      /* Typography & Paddings Scaling */
+      .hh-heading h1 { font-size: 48px; }
+      .ch-title { font-size: 42px; }
+      .gh-title { font-size: 42px; }
+      .quote-text { font-size: 24px; }
+      .quote-mark { font-size: 60px; margin-bottom: 0.5rem; }
+      .tl-year { font-size: 32px; }
+      .tl-title, .vg-title { font-size: 28px; }
+      .pillars-left-title { font-size: 32px; }
+      .closing-quote { font-size: 36px; }
+
+      /* Grids */
+      .highlights-hero, .pillars-section, .content-hero, .goals-hero, .closing, .platforms-strip {
+        grid-template-columns: 1fr;
+      }
+      
+      .hh-left, .pillars-left, .ch-left, .gh-left, .closing-left {
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+        padding: 2rem 1.5rem;
+      }
+
+      .hh-right, .pillars-right, .ch-right, .gh-right, .closing-right, .plat-cell {
+        padding: 2rem 1.5rem;
+      }
+      
+      .plat-cell { border-right: none; border-bottom: 1px solid var(--border); }
+      .plat-cell:last-child { border-bottom: none; }
+
+      .timeline { grid-template-columns: 1fr; }
+      .tl-item { border-right: none; border-bottom: 1px solid var(--border); padding: 1.5rem; }
+      .tl-item:last-child { border-bottom: none; }
+
+      .video-grid { grid-template-columns: 1fr; }
+
+      /* Hero section mobile drag slider */
+      .hero {
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+      }
+      .hero::-webkit-scrollbar {
+        display: none;
+      }
+      .photo-strip, .photo-strip.active {
+        flex: 0 0 88vw !important;
+        scroll-snap-align: center;
+        border-right: 1px solid #222;
+      }
+      .strip-content {
+        opacity: 1 !important;
+        transform: translateY(0) !important;
+        pointer-events: auto !important;
+        bottom: 1.5rem !important;
+        left: 1.5rem !important;
+        right: 1.5rem !important;
+      }
+      .strip-num {
+        opacity: 0 !important;
+      }
+      .photo-strip-inner {
+        background: #1a1a1a !important;
+      }
+      .photo-strip-inner img {
+        filter: grayscale(0%) !important;
+      }
+      .bar-accent {
+        background: #fff !important;
+      }
+      .strip-title { font-size: 28px; }
+      .strip-desc { font-size: 13px; margin-bottom: 0.75rem; }
+      .strip-cta { font-size: 11px; }
+      
+      .goal-row { grid-template-columns: 40px 1fr auto; padding: 1.25rem 1.5rem; gap: 1rem; }
+      .goal-idx { font-size: 28px; }
+      .goal-name { font-size: 16px; }
+      
+      .footer { flex-direction: column; gap: 1rem; text-align: center; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ══ STICKY NAV ══ -->
+  <nav class="nav">
+    <a href="#about" class="nav-logo">SHREYASH BANE</a>
+    <div class="hamburger">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#about">10</a></li>
+      <li><a href="#highlights">Highlights</a></li>
+      <li><a href="#content">Content</a></li>
+      <li><a href="#goals">Goals</a></li>
+    </ul>
+  </nav>
+
+  <!-- ══════════════════════════════
+     PAGE 1 — ABOUT / HERO
+══════════════════════════════ -->
+  <section id="about">
+    <div class="hero">
+      <div class="photo-strip active">
+        <div class="bar-accent"></div>
+        <div class="photo-strip-inner">
+          <img src="hero_img_png.jpeg" alt="ABOUT ME" style="object-position: 50% 20%;" />
+          <span class="strip-num">About Me</span>
+        </div>
+        <div class="strip-content">
+          <div class="strip-desc"
+            style="color:#fff; text-shadow: 1px 1px 3px rgba(0,0,0,0.8); text-transform:uppercase; letter-spacing:0.25em; font-size:11px; margin-bottom:0.5rem;">
+            FITNESS &amp; MOTIVATION</div>
+          <div class="strip-title">ABOUT ME</div>
+          <div class="strip-desc">Building stronger bodies and unbreakable minds — every single day.</div>
+          <a href="#highlights" class="strip-cta">READ MY STORY &rarr;</a>
+        </div>
+      </div>
+      <div class="photo-strip">
+        <div class="bar-accent"></div>
+        <div class="photo-strip-inner">
+          <img src="t2_jpg.jpeg" alt="Training" style="object-position: 58% 30%;" />
+          <span class="strip-num">Training</span>
+        </div>
+        <div class="strip-content">
+          <div class="strip-title">TRAINING HIGHLIGHTS</div>
+          <div class="strip-desc">Shreyash Bane's training highlights and achievements.</div>
+          <a href="#content" class="strip-cta">VIEW HIGHLIGHTS &rarr;</a>
+        </div>
+      </div>
+      <div class="photo-strip">
+        <div class="bar-accent"></div>
+        <div class="photo-strip-inner">
+          <img src="lifestyle_png.jpeg" alt="Lifestyle" style="object-position:50% 50%;" />
+          <span class="strip-num">Lifestyle</span>
+        </div>
+        <div class="strip-content">
+          <div class="strip-title">LIFESTYLE & BALANCE</div>
+          <div class="strip-desc">More than just fitness... It is an inspiration, health, and a lifestyle.</div>
+          <a href="#content" class="strip-cta">VIEW MORE &rarr;</a>
+        </div>
+      </div>
+      <div class="photo-strip">
+        <div class="bar-accent"></div>
+        <div class="photo-strip-inner">
+          <img src="content_img.jpeg" alt="Content" style="object-position: 23% 60%;" />
+          <span class="strip-num">Content</span>
+        </div>
+        <div class="strip-content">
+          <div class="strip-title">CONTENT CREATION</div>
+          <div class="strip-desc">An all-in-one motivation experience across platforms.</div>
+          <a href="#content" class="strip-cta">VIEW THE VIDEOS &rarr;</a>
+        </div>
+      </div>
+      <div class="photo-strip">
+        <div class="bar-accent"></div>
+        <div class="photo-strip-inner">
+          <img src="brand_img.jpeg" alt="Brand" style="object-position: 50% 20%;" />
+          <span class="strip-num">Brand</span>
+        </div>
+        <div class="strip-content">
+          <div class="strip-title">DISCIPLINE</div>
+          <div class="strip-desc">Discipline is the bridge between goals and accomplishment.</div>
+          <a href="#goals" class="strip-cta">LEARN MORE &rarr;</a>
+        </div>
+      </div>
+    </div>
+    </sction>
+
+    <!-- ══════════════════════════════
+     PAGE 2 — HIGHLIGHTS
+══════════════════════════════ -->
+    <section id="highlights">
+      <div class="highlights-hero fade-in">
+        <div class="hh-left">
+          <div class="section-tag">Highlights &amp; my story</div>
+          <div class="hh-heading">
+            <h1>MY<br><span>JOURNEY</span><br>SO FAR</h1>
+            <p class="hh-bio">It didn't start in a gym. It started with a decision — a decision to <strong>stop
+                settling</strong> and start showing up. Every rep, every hard morning was a brick in
+              something bigger.</p>
+          </div>
+          <div class="section-tag" style="margin-top:2rem;">Est. 2023 &nbsp;·&nbsp; Still going</div>
+        </div>
+        <div class="hh-right">
+          <div class="hh-img">
+            <span class="img-tag-abs">// photo</span>
+            <img src="beach_img.jpeg" alt="My story photo" style="object-position: center 45%; filter: brightness(0.7) contrast(1.05) grayscale(20%); transition: filter 0.4s;" onmouseover="this.style.filter='brightness(0.95) contrast(1.05) grayscale(0%)'" onmouseout="this.style.filter='brightness(0.7) contrast(1.05) grayscale(20%)'" />
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-section fade-in">
+        <div class="tl-header">
+          <div>
+            <div class="section-tag">Career milestones</div>
+            <div class="tl-title">The Timeline</div>
+          </div>
+          <span class="tl-count">04 milestones</span>
+        </div>
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-year">2023</div>
+            <div class="tl-milestone">THE BEGINNING</div>
+            <div class="tl-desc">Started out underweight with no clear direction the main goal is to build a lean and
+              aesthetic physique</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-year">2024</div>
+            <div class="tl-milestone">GAINING 10 KG</div>
+            <div class="tl-desc">Gaining 10 kg in one year was my biggest achievement.</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-year">2025</div>
+            <div class="tl-milestone">THE BEST YEAR</div>
+            <div class="tl-desc">The best year reached at my best physique till now</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-year">2026</div>
+            <div class="tl-milestone">EVOLVING</div>
+            <div class="tl-desc">It was just the beginning i will evolve until i die</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pillars-section fade-in">
+        <div class="pillars-left">
+          <div>
+            <div class="section-tag">What I stand for</div>
+            <div class="pillars-left-title">MY<br>CORE<br>VALUES</div>
+            <p class="pillars-left-sub">Everything I create is rooted in these three pillars. No shortcuts. No filler.
+              Just principles that actually work.</p>
+          </div>
+          <a href="#content" class="pillars-cta">See my content &rarr;</a>
+        </div>
+        <div class="pillars-right">
+          <div class="pillar-row">
+            <div class="pillar-num">01</div>
+            <div class="pillar-info">
+              <div class="pillar-name">Discipline over motivation</div>
+              <div class="pillar-desc">Motivation fades. Systems and discipline are what get results.</div>
+            </div>
+            <div class="pillar-bar-wrap">
+              <div class="pillar-bar-fill" style="width:92%"></div>
+            </div>
+          </div>
+          <div class="pillar-row">
+            <div class="pillar-num">02</div>
+            <div class="pillar-info">
+              <div class="pillar-name">Real over perfect</div>
+              <div class="pillar-desc">Raw, honest content beats polished performance every time.</div>
+            </div>
+            <div class="pillar-bar-wrap">
+              <div class="pillar-bar-fill" style="width:78%"></div>
+            </div>
+          </div>
+          <div class="pillar-row">
+            <div class="pillar-num">03</div>
+            <div class="pillar-info">
+              <div class="pillar-name">Progress, not perfection</div>
+              <div class="pillar-desc">Every day is a chance to be 1% better. That's the only standard.</div>
+            </div>
+            <div class="pillar-bar-wrap">
+              <div class="pillar-bar-fill" style="width:85%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="quote-section fade-in">
+        <div class="quote-mark">"</div>
+        <div class="quote-text">The body achieves <span>what the mind</span> believes.</div>
+        <div class="quote-attr">— A mantra I live by</div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════
+     PAGE 3 — CONTENT
+══════════════════════════════ -->
+    <section id="content">
+      <div class="content-hero fade-in">
+        <div class="ch-left">
+          <div class="section-tag">My content</div>
+          <div class="ch-title">THE<br><span>WORK</span><br>I CREATE</div>
+        </div>
+        <div class="ch-right">
+          <p class="ch-desc">Every piece of content I put out has one purpose — to make you <strong>move, think, and
+              push
+              harder.</strong> From workout breakdowns to raw mindset talks, this is the content that built a community.
+          </p>
+          <div class="ch-platforms">
+            <span class="platform-pill">YouTube</span>
+            <span class="platform-pill">Instagram</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="video-grid-section fade-in">
+        <div class="vg-header">
+          <div>
+            <div class="section-tag">Featured videos</div>
+            <div class="vg-title">Top Content</div>
+          </div>
+          <span class="vg-count">300+ videos</span>
+        </div>
+        <div class="video-grid">
+          <div class="video-card">
+            <div class="video-thumb">
+              <span class="thumb-tag">// workout</span>
+              <div class="play-btn"><svg width="10" height="12" viewBox="0 0 10 12" fill="none">
+                  <path d="M1 1l8 5-8 5V1z" fill="#fff" />
+                </svg></div>
+              <span class="thumb-duration">12:34</span>
+            </div>
+            <div class="video-info">
+              <div class="video-title">UPCOMING</div>
+            </div>
+          </div>
+          <div class="video-card">
+            <div class="video-thumb">
+              <span class="thumb-tag">// mindset</span>
+              <div class="play-btn"><svg width="10" height="12" viewBox="0 0 10 12" fill="none">
+                  <path d="M1 1l8 5-8 5V1z" fill="#fff" />
+                </svg></div>
+              <span class="thumb-duration">08:22</span>
+            </div>
+            <div class="video-info">
+              <div class="video-title">UPCOMING</div>
+            </div>
+          </div>
+          <div class="video-card">
+            <div class="video-thumb">
+              <span class="thumb-tag">// nutrition</span>
+              <div class="play-btn"><svg width="10" height="12" viewBox="0 0 10 12" fill="none">
+                  <path d="M1 1l8 5-8 5V1z" fill="#fff" />
+                </svg></div>
+              <span class="thumb-duration">15:07</span>
+            </div>
+            <div class="video-info">
+              <div class="video-title">UPCOMING</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+    </section>
+
+    <!-- ══════════════════════════════
+     PAGE 4 — FUTURE GOALS
+══════════════════════════════ -->
+    <section id="goals">
+      <div class="goals-hero fade-in">
+        <div class="gh-left">
+          <div class="section-tag">Future goals</div>
+          <div class="gh-title">WHERE<br>I'M<br><span>HEADED</span></div>
+          <div class="gh-year">Vision — 2030 &amp; beyond</div>
+        </div>
+        <div class="gh-right">
+          <p class="gh-vision">The journey doesn't stop here. I'm building something <strong>bigger than just
+              content</strong> — a movement, a brand, and a legacy that outlasts any algorithm. Here's what's next.</p>
+        </div>
+      </div>
+
+      <div class="goals-list fade-in">
+        <div class="goal-row">
+          <div class="goal-idx">01</div>
+          <div class="goal-info">
+            <div class="goal-name">Hit 500K across all platforms</div>
+            <div class="goal-desc">Scale the community with content that converts followers into believers.</div>
+          </div>
+        </div>
+        <div class="goal-row">
+          <div class="goal-idx">02</div>
+          <div class="goal-info">
+            <div class="goal-name">Launch my own clothing brand</div>
+            <div class="goal-desc">Turn your style into a statement—begin stitching your story today</div>
+          </div>
+        </div>
+        <div class="goal-row">
+          <div class="goal-idx">03</div>
+          <div class="goal-info">
+            <div class="goal-name">Compete in ICN Goa.</div>
+            <div class="goal-desc">Train insane or remain the same</div>
+          </div>
+        </div>
+        <div class="goal-row">
+          <div class="goal-idx">04</div>
+          <div class="goal-info">
+            <div class="goal-name">Partner with a global fitness brand</div>
+            <div class="goal-desc">Align with a brand that shares the same values — real, raw, and results-driven.</div>
+          </div>
+        </div>
+        <div class="goal-row">
+          <div class="goal-idx">05</div>
+          <div class="goal-info">
+            <div class="goal-name">Create daily YT vlogs</div>
+            <div class="goal-desc">Documenting the daily journey, showing up every single day. No filters.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="closing fade-in">
+        <div class="closing-left">
+          <div class="closing-quote">THE BEST<br><span>VERSION</span><br>IS AHEAD.</div>
+        </div>
+        <div class="closing-right">
+          <p class="closing-sub">Every goal on that list is a commitment — not a wish. I don't post plans, I execute
+            them.
+            Come along for the journey.</p>
+          <a href="#about" class="closing-cta">Follow the journey &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── FOOTER ── -->
+    <footer class="footer">
+      <div class="footer-logo">SHREYASH BANE</div>
+      <ul class="footer-links">
+        <li><a target="_blank" href="https://www.instagram.com/ft.shreyss?igsh=aW44MXFpYTY1d2F5">Instagram</a></li>
+        <li><a href="#">YouTube</a></li>
+      </ul>
+      <div class="footer-copy">&copy; 2030 — All rights reserved</div>
+    </footer>
+
+    <script>
+      /* ── Active nav on scroll ── */
+      const sections = document.querySelectorAll('section[id]');
+      const navLinks = document.querySelectorAll('.nav-links li a');
+      window.addEventListener('scroll', () => {
+        let current = '';
+        sections.forEach(s => {
+          if (window.scrollY >= s.offsetTop - 80) current = s.getAttribute('id');
+        });
+        navLinks.forEach(a => {
+          a.classList.remove('active');
+          if (a.getAttribute('href') === '#' + current) a.classList.add('active');
+        });
+      });
+
+      /* ── Fade in on scroll ── */
+      const faders = document.querySelectorAll('.fade-in');
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+      }, { threshold: 0.1 });
+      faders.forEach(f => observer.observe(f));
+      /* ── Dynamic Projects Data ── */
+      async function fetchProjects() {
+        try {
+          const response = await fetch('http://127.0.0.1:8000/api/projects');
+          if (response.ok) {
+            const projects = await response.json();
+            const grid = document.querySelector('.video-grid');
+            if (grid && projects.length > 0) {
+              grid.innerHTML = ''; // Clear static ones
+              projects.forEach(p => {
+                grid.innerHTML += `
+              <div class="video-card">
+                <div class="video-thumb">
+                  <span class="thumb-tag">${p.tag}</span>
+                  <div class="play-btn"><svg width="10" height="12" viewBox="0 0 10 12" fill="none"><path d="M1 1l8 5-8 5V1z" fill="#fff"/></svg></div>
+                  <span class="thumb-duration">${p.duration}</span>
+                </div>
+                <div class="video-info">
+                  <div class="video-title">UPCOMING</div>
+                </div>
+              </div>
+            `;
+              });
+            }
+          }
+        } catch (err) {
+          console.error("Could not fetch projects, falling back to static html", err);
+        }
+      }
+
+      fetchProjects();
+
+      /* ── Photo Strip Accordion ── */
+      const strips = document.querySelectorAll('.photo-strip');
+      strips.forEach(strip => {
+        strip.addEventListener('mouseenter', () => {
+          strips.forEach(s => s.classList.remove('active'));
+          strip.classList.add('active');
+        });
+      });
+
+      /* ── Hamburger Menu ── */
+      const hamburger = document.querySelector('.hamburger');
+      const navLinksMenu = document.querySelector('.nav-links');
+      
+      hamburger.addEventListener('click', () => {
+        navLinksMenu.classList.toggle('nav-active');
+        hamburger.classList.toggle('toggle');
+      });
+
+      // Close menu when a link is clicked
+      navLinksMenu.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+          navLinksMenu.classList.remove('nav-active');
+          hamburger.classList.remove('toggle');
+        });
+      });
+    </script>
+</body>
+
+</html>
